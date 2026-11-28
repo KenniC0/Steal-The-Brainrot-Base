@@ -1,10 +1,28 @@
 local check = Instance.new("Part") 
-check.Position = Vector3.new(1.0481513738632202, 1, 35) check.Size = Vector3.new(6, 1.2000000476837158, 6) check.CanCollide = false check.Anchored = true 
-check.Parent = workspace check.Transparency = 1  
+check.Position = Vector3.new(1.0481513738632202, 1, 35) 
+check.Size = Vector3.new(6, 1.2000000476837158, 6) 
+check.CanCollide = false 
+check.Anchored = true 
+check.Parent = workspace check.Transparency = 1 
 
-local plr = workspace.CreatorObbiest 
-plr.ChildAdded:Connect(function(child) 
-if child.ClassName == "Model" and child.Name == "CarriedLoot" then
- plr:MoveTo(check.Position) 
-end 
+local Players = game:GetService("Players") 
+local player = Players.LocalPlayer  
+local bp = player.Backpack 
+local Character = player.Character or player.CharacterAdded:Wait() 
+ 
+Character.ChildAdded:Connect(function(child) 
+      if child.ClassName == "Model" and child.Name == "CarriedLoot" then
+          local tool = Character:FindFirstChildOfClass("Tool") 
+          if tool then 
+              tool.Parent = bp 
+              
+              Character:MoveTo(check.Position) 
+              
+           task.wait(0.4)
+           
+          tool.Parent = Character
+          else 
+              Character:MoveTo(check.Position) 
+          end           
+      end 
 end)
