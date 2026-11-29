@@ -1,228 +1,303 @@
--- Gui to Lua
--- Version: 3.2
 
--- Instances:
+--// Services
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 
-local CT1MT = Instance.new("ScreenGui")
-local ImageButton = Instance.new("ImageButton")
-local UICorner = Instance.new("UICorner")
-local UIAspectRatioConstraint = Instance.new("UIAspectRatioConstraint")
-local Frame = Instance.new("Frame")
-local UICorner_2 = Instance.new("UICorner")
-local Frame_2 = Instance.new("Frame")
-local UIAspectRatioConstraint_2 = Instance.new("UIAspectRatioConstraint")
-local TextLabel = Instance.new("TextLabel")
-local UIAspectRatioConstraint_3 = Instance.new("UIAspectRatioConstraint")
-local UIAspectRatioConstraint_4 = Instance.new("UIAspectRatioConstraint")
-local Frame_3 = Instance.new("Frame")
-local Frame_4 = Instance.new("Frame")
-local UICorner_3 = Instance.new("UICorner")
-local TextButton = Instance.new("TextButton")
-local UICorner_4 = Instance.new("UICorner")
-local UIAspectRatioConstraint_5 = Instance.new("UIAspectRatioConstraint")
-local UIAspectRatioConstraint_6 = Instance.new("UIAspectRatioConstraint")
-local TextLabel_2 = Instance.new("TextLabel")
-local UIAspectRatioConstraint_7 = Instance.new("UIAspectRatioConstraint")
-local UIAspectRatioConstraint_8 = Instance.new("UIAspectRatioConstraint")
+--// Player
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
 
---Properties:
+--// Configuration
+local CONFIG = {
+    LootPosition = Vector3.new(1.048, 1, 35),
+    PlatformSize = Vector3.new(6, 1.2, 6),
+    TeleportDelay = 0.4
+}
 
-CT1MT.Name = "CT1MT"
-CT1MT.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
-CT1MT.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-
-ImageButton.Parent = CT1MT
-ImageButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-ImageButton.BackgroundTransparency = 0.800
-ImageButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-ImageButton.BorderSizePixel = 0
-ImageButton.Position = UDim2.new(0, 53, 0, 37)
-ImageButton.Size = UDim2.new(0, 35, 0, 35)
-ImageButton.Image = "rbxassetid://121331861954497"
-ImageButton.ImageTransparency = 0.300
-
-UICorner.CornerRadius = UDim.new(1, 0)
-UICorner.Parent = ImageButton
-
-UIAspectRatioConstraint.Parent = ImageButton
-
-Frame.Parent = CT1MT
-Frame.BackgroundColor3 = Color3.fromRGB(36, 36, 36)
-Frame.BackgroundTransparency = 0.300
-Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-Frame.BorderSizePixel = 0
-Frame.Position = UDim2.new(0, 174, 0, 99)
-Frame.Size = UDim2.new(0, 542, 0, 417)
-Frame.Visible = false
-
-UICorner_2.Parent = Frame
-
-Frame_2.Parent = Frame
-Frame_2.BackgroundColor3 = Color3.fromRGB(16, 16, 16)
-Frame_2.BackgroundTransparency = 0.600
-Frame_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
-Frame_2.BorderSizePixel = 0
-Frame_2.Position = UDim2.new(0, 0, 0, 24)
-Frame_2.Size = UDim2.new(0, 542, 0, 4)
-
-UIAspectRatioConstraint_2.Parent = Frame_2
-UIAspectRatioConstraint_2.AspectRatio = 135.500
-
-TextLabel.Parent = Frame
-TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel.BackgroundTransparency = 1.000
-TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-TextLabel.BorderSizePixel = 0
-TextLabel.Position = UDim2.new(0, 122, 0, 0)
-TextLabel.Size = UDim2.new(0, 295, 0, 24)
-TextLabel.Font = Enum.Font.Unknown
-TextLabel.Text = "CONG TY 1 MINH TAO"
-TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel.TextScaled = true
-TextLabel.TextSize = 14.000
-TextLabel.TextWrapped = true
-
-UIAspectRatioConstraint_3.Parent = TextLabel
-UIAspectRatioConstraint_3.AspectRatio = 12.292
-
-UIAspectRatioConstraint_4.Parent = Frame
-UIAspectRatioConstraint_4.AspectRatio = 1.297
-
-Frame_3.Parent = Frame
-Frame_3.BackgroundColor3 = Color3.fromRGB(29, 29, 29)
-Frame_3.BackgroundTransparency = 0.300
-Frame_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
-Frame_3.BorderSizePixel = 0
-Frame_3.Position = UDim2.new(0, 138, 0, 98)
-Frame_3.Size = UDim2.new(0, 384, 0, 46)
-
-Frame_4.Parent = Frame_3
-Frame_4.BackgroundColor3 = Color3.fromRGB(141, 0, 0)
-Frame_4.BorderColor3 = Color3.fromRGB(0, 0, 0)
-Frame_4.BorderSizePixel = 0
-Frame_4.Position = UDim2.new(0, 302, 0, 7)
-Frame_4.Size = UDim2.new(0, 69, 0, 29)
-
-UICorner_3.CornerRadius = UDim.new(1, 0)
-UICorner_3.Parent = Frame_4
-
-TextButton.Parent = Frame_4
-TextButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TextButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-TextButton.BorderSizePixel = 0
-TextButton.Position = UDim2.new(-0.00246335496, 0, 0, 0)
-TextButton.Size = UDim2.new(0, 30, 0, 29)
-TextButton.Font = Enum.Font.SourceSans
-TextButton.Text = ""
-TextButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-TextButton.TextSize = 14.000
-
-UICorner_4.CornerRadius = UDim.new(1, 0)
-UICorner_4.Parent = TextButton
-
-UIAspectRatioConstraint_5.Parent = TextButton
-UIAspectRatioConstraint_5.AspectRatio = 1.057
-
-UIAspectRatioConstraint_6.Parent = Frame_4
-UIAspectRatioConstraint_6.AspectRatio = 2.333
-
-TextLabel_2.Parent = Frame_3
-TextLabel_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_2.BackgroundTransparency = 1.000
-TextLabel_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
-TextLabel_2.BorderSizePixel = 0
-TextLabel_2.Position = UDim2.new(0, 24, 0, 7)
-TextLabel_2.Size = UDim2.new(0, 145, 0, 27)
-TextLabel_2.Font = Enum.Font.Roboto
-TextLabel_2.Text = "Auto tp"
-TextLabel_2.TextColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel_2.TextScaled = true
-TextLabel_2.TextSize = 14.000
-TextLabel_2.TextWrapped = true
-
-UIAspectRatioConstraint_7.Parent = TextLabel_2
-UIAspectRatioConstraint_7.AspectRatio = 5.214
-
-UIAspectRatioConstraint_8.Parent = Frame_3
-UIAspectRatioConstraint_8.AspectRatio = 8.348
-
-local Players = game:GetService("Players") 
-local player = Players.LocalPlayer  
-local bp = player.Backpack 
-local Character = player.Character or player.CharacterAdded:Wait() 
-
-local bool = true
-local check = nil
-local connnect = nil
-
-local function click()
-	if bool then
-		Frame.Visible = true
-		bool = false
-	else
-		Frame.Visible = false
-		bool = true
-	end
+--// Remove previous GUI
+local OldGui = PlayerGui:FindFirstChild("CT1MT")
+if OldGui then
+    OldGui:Destroy()
 end
 
-local function changesingnal(button, bvoolen)
-	if not bvoolen then
-		button:SetAttribute("value", true)
-		TextButton.Parent.BackgroundColor3 = Color3.fromRGB(14, 141, 0)
-		TextButton.Position = UDim2.new(0.544, 0,0, 0)
-	else
-		button:SetAttribute("value", false)
-		TextButton.Parent.BackgroundColor3 = Color3.fromRGB(141, 0, 0)
-		TextButton.Position = UDim2.new(-0.002, 0,0, 0)
-	end
+--// State
+local Enabled = false
+local Connection = nil
+local Platform = nil
+
+--// GUI creation helper
+local function Create(class, properties, parent)
+    local object = Instance.new(class)
+
+    for property, value in pairs(properties) do
+        object[property] = value
+    end
+
+    object.Parent = parent
+    return object
 end
 
-local function tp(vl)
-	if not check then
-		check = Instance.new("Part") 
-		check.Position = Vector3.new(1.0481513738632202, 1, 35) 
-		check.Size = Vector3.new(6, 1.2000000476837158, 6) 
-		check.CanCollide = false 
-		check.Anchored = true 
-		check.Parent = workspace check.Transparency = 1 
-	end
+--// ScreenGui
+local ScreenGui = Create("ScreenGui", {
+    Name = "CT1MT",
+    ResetOnSpawn = false,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+}, PlayerGui)
 
-	if vl then
-		connnect = Character.ChildAdded:Connect(function(child) 
-			if child.ClassName == "Model" and child.Name == "CarriedLoot" then
-				local tool = Character:FindFirstChildOfClass("Tool") 
-				if tool then 
-					tool.Parent = bp 
+--// Open button
+local OpenButton = Create("ImageButton", {
+    Name = "OpenButton",
+    Size = UDim2.fromOffset(42, 42),
+    Position = UDim2.new(0, 15, 0.5, -21),
+    BackgroundColor3 = Color3.fromRGB(36, 36, 36),
+    BackgroundTransparency = 0.2,
+    BorderSizePixel = 0,
+    Image = "rbxassetid://121331861954497",
+    ImageTransparency = 0.2
+}, ScreenGui)
 
-					Character:MoveTo(check.Position) 
+Create("UICorner", {
+    CornerRadius = UDim.new(1, 0)
+}, OpenButton)
 
-					task.wait(0.4)
+Create("UIAspectRatioConstraint", {
+    AspectRatio = 1
+}, OpenButton)
 
-					tool.Parent = Character
-				else 
-					Character:MoveTo(check.Position) 
-				end           
-			end 
-		end)
-	else
-		connnect:Disconnect()
-		connnect = nil
-	end
+--// Main Frame
+local Main = Create("Frame", {
+    Name = "Main",
+    AnchorPoint = Vector2.new(0.5, 0.5),
+    Position = UDim2.fromScale(0.5, 0.5),
+    Size = UDim2.fromScale(0.85, 0.55),
+    BackgroundColor3 = Color3.fromRGB(36, 36, 36),
+    BackgroundTransparency = 0.2,
+    BorderSizePixel = 0,
+    Visible = false
+}, ScreenGui)
+
+Create("UISizeConstraint", {
+    MinSize = Vector2.new(280, 200),
+    MaxSize = Vector2.new(542, 417)
+}, Main)
+
+Create("UIAspectRatioConstraint", {
+    AspectRatio = 1.3,
+    DominantAxis = Enum.DominantAxis.Width
+}, Main)
+
+Create("UICorner", {
+    CornerRadius = UDim.new(0, 10)
+}, Main)
+
+--// Header
+local Header = Create("TextLabel", {
+    Name = "Header",
+    Size = UDim2.new(1, 0, 0, 35),
+    BackgroundTransparency = 1,
+    Text = "CONG TY 1 MINH TAO",
+    TextColor3 = Color3.fromRGB(255, 255, 255),
+    Font = Enum.Font.GothamBold,
+    TextScaled = true
+}, Main)
+
+Create("UIPadding", {
+    PaddingLeft = UDim.new(0, 10),
+    PaddingRight = UDim.new(0, 10),
+    PaddingTop = UDim.new(0, 5),
+    PaddingBottom = UDim.new(0, 5)
+}, Header)
+
+--// Divider
+Create("Frame", {
+    Name = "Divider",
+    Position = UDim2.new(0, 0, 0, 35),
+    Size = UDim2.new(1, 0, 0, 2),
+    BackgroundColor3 = Color3.fromRGB(16, 16, 16),
+    BackgroundTransparency = 0.3,
+    BorderSizePixel = 0
+}, Main)
+
+--// Option container
+local Option = Create("Frame", {
+    Name = "AutoTP",
+    Position = UDim2.new(0.05, 0, 0, 65),
+    Size = UDim2.new(0.9, 0, 0, 50),
+    BackgroundColor3 = Color3.fromRGB(29, 29, 29),
+    BackgroundTransparency = 0.2,
+    BorderSizePixel = 0
+}, Main)
+
+Create("UICorner", {
+    CornerRadius = UDim.new(0, 6)
+}, Option)
+
+--// Option title
+local OptionTitle = Create("TextLabel", {
+    Name = "Title",
+    Position = UDim2.new(0, 15, 0, 0),
+    Size = UDim2.new(0.5, 0, 1, 0),
+    BackgroundTransparency = 1,
+    Text = "Auto TP",
+    TextColor3 = Color3.fromRGB(255, 255, 255),
+    Font = Enum.Font.Gotham,
+    TextScaled = true,
+    TextXAlignment = Enum.TextXAlignment.Left
+}, Option)
+
+--// Toggle background
+local Toggle = Create("TextButton", {
+    Name = "Toggle",
+    AnchorPoint = Vector2.new(1, 0.5),
+    Position = UDim2.new(1, -12, 0.5, 0),
+    Size = UDim2.fromOffset(65, 30),
+    BackgroundColor3 = Color3.fromRGB(141, 0, 0),
+    BorderSizePixel = 0,
+    Text = "",
+    AutoButtonColor = false
+}, Option)
+
+Create("UICorner", {
+    CornerRadius = UDim.new(1, 0)
+}, Toggle)
+
+--// Toggle knob
+local Knob = Create("Frame", {
+    Name = "Knob",
+    Position = UDim2.new(0, 2, 0.5, 0),
+    AnchorPoint = Vector2.new(0, 0.5),
+    Size = UDim2.fromOffset(26, 26),
+    BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+    BorderSizePixel = 0
+}, Toggle)
+
+Create("UICorner", {
+    CornerRadius = UDim.new(1, 0)
+}, Knob)
+
+--// Platform
+local function GetPlatform()
+    if not Platform or not Platform.Parent then
+        Platform = Instance.new("Part")
+        Platform.Name = "TeleportPlatform"
+        Platform.Size = CONFIG.PlatformSize
+        Platform.Position = CONFIG.LootPosition
+        Platform.Anchored = true
+        Platform.CanCollide = false
+        Platform.Transparency = 1
+        Platform.Parent = workspace
+    end
+
+    return Platform
 end
 
-ImageButton.MouseButton1Click:Connect(function()
-	click()
+--// Teleport logic
+local function Teleport()
+    local Character = Player.Character
+    if not Character then return end
+
+    local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+    if Humanoid and Humanoid.Health > 0 then
+        Character:MoveTo(GetPlatform().Position)
+    end
+end
+
+local function OnChildAdded(Character, Child)
+    if Child.Name ~= "CarriedLoot" or not Child:IsA("Model") then
+        return
+    end
+
+    local Backpack = Player:FindFirstChildOfClass("Backpack")
+    local Tool = Character:FindFirstChildOfClass("Tool")
+
+    if Tool and Backpack then
+        Tool.Parent = Backpack
+
+        Teleport()
+
+        task.wait(CONFIG.TeleportDelay)
+
+        if Tool.Parent == Backpack and Character.Parent then
+            Tool.Parent = Character
+        end
+    else
+        Teleport()
+    end
+end
+
+--// Enable / Disable
+local function SetEnabled(Value)
+    Enabled = Value
+
+    local Color = Enabled
+        and Color3.fromRGB(14, 141, 0)
+        or Color3.fromRGB(141, 0, 0)
+
+    local Position = Enabled
+        and UDim2.new(1, -28, 0.5, 0)
+        or UDim2.new(0, 2, 0.5, 0)
+
+    TweenService:Create(
+        Toggle,
+        TweenInfo.new(0.2),
+        {BackgroundColor3 = Color}
+    ):Play()
+
+    TweenService:Create(
+        Knob,
+        TweenInfo.new(0.2, Enum.EasingStyle.Quad),
+        {Position = Position}
+    ):Play()
+
+    if Connection then
+        Connection:Disconnect()
+        Connection = nil
+    end
+
+    if Enabled then
+        local Character = Player.Character
+        if Character then
+            Connection = Character.ChildAdded:Connect(function(Child)
+                OnChildAdded(Character, Child)
+            end)
+        end
+    end
+end
+
+--// Character respawn support
+Player.CharacterAdded:Connect(function(Character)
+    if Enabled then
+        if Connection then
+            Connection:Disconnect()
+        end
+
+        Connection = Character.ChildAdded:Connect(function(Child)
+            OnChildAdded(Character, Child)
+        end)
+    end
 end)
 
-TextButton.MouseButton1Click:Connect(function()
-	changesingnal(TextButton, TextButton:GetAttribute("value"))
+--// Events
+OpenButton.MouseButton1Click:Connect(function()
+    Main.Visible = not Main.Visible
 end)
 
-TextButton:GetAttributeChangedSignal("value"):Connect(function()
-	local value = TextButton:GetAttribute("value")
-	if value then
-		tp(true)
-	else
-		tp(false)
-	end
+Toggle.Activated:Connect(function()
+    SetEnabled(not Enabled)
+end)
+
+--// Initial state
+SetEnabled(false)
+
+--// Cleanup
+ScreenGui.Destroying:Connect(function()
+    if Connection then
+        Connection:Disconnect()
+        Connection = nil
+    end
+
+    if Platform then
+        Platform:Destroy()
+        Platform = nil
+    end
 end)
